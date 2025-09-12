@@ -11,7 +11,8 @@
     "outDir": "./dist",
     "baseUrl": "./",
     "paths": {
-      "@config/*": ["src/config/*"]
+      "@config/*": ["src/config/*"],
+      "@payments/*": ["src/payments/*"]
     },
     "incremental": true,
     "skipLibCheck": true,

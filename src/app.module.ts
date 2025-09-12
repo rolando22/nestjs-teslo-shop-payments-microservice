@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 
+import { PaymentsModule } from '@payments/payments.module';
 import { envConfiguration } from '@config/app.config';
 import { envSchema } from '@config/env.schema';
 
@@ -11,6 +12,7 @@ import { envSchema } from '@config/env.schema';
       validationSchema: envSchema,
       isGlobal: true,
     }),
+    PaymentsModule,
   ],
   controllers: [],
   providers: [],
