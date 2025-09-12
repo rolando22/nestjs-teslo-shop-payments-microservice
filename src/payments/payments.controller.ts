@@ -1,6 +1,7 @@
-import { Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 
 import { PaymentsService } from './payments.service';
+import { CreatePaymentSessionDto } from './dtos';
 
 @Controller('payments')
 export class PaymentsController {
@@ -23,8 +24,10 @@ export class PaymentsController {
   }
 
   @Post('create-payment-session')
-  createPaymentSession() {
-    return 'createPaymentSession';
+  createPaymentSession(
+    @Body() createPaymentSessionDto: CreatePaymentSessionDto,
+  ) {
+    return this.paymentsService.createPaymentSession(createPaymentSessionDto);
   }
 
   @Post('stripe/webhook')
