@@ -7,7 +7,9 @@ import { envConfiguration } from '@config/app.config';
 const envs = envConfiguration();
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, {
+    rawBody: true,
+  });
   const logger = new Logger('NestApplication');
 
   app.useGlobalPipes(
