@@ -6,4 +6,6 @@ export const envConfiguration = () => ({
   // STRIPE
   stripeSecret: process.env.STRIPE_SECRET || '',
   stripeEndpointSecret: process.env.STRIPE_ENDPOINT_SECRET || '',
+  // NATS
+  natsServers: (process.env.NATS_SERVERS || '').split(','),
 });
